@@ -5,7 +5,37 @@ It turns four raw tables (orders, order logs, delivery men, customers) into a mo
 the questions an operations team asks every day: *Are we delivering on time? Where are we losing parcels?
 Which riders and cities need attention?*
 
-> The data in this repository is **synthetic sample data**. It is only there so the dashboard runs out of the box.
+> This repository contains **no real data**. A small **synthetic sample** is included in `demo_data/` so the dashboard
+> runs out of the box, and every screenshot below uses it.
+
+## Screenshots
+
+*All screenshots use synthetic sample data.*
+
+![Operations overview](docs/01-overview.jpg)
+*Operations overview: Smart search, clickable KPI cards, trends and key insights.*
+
+![Smart search](docs/02-smart-search.jpg)
+*Smart search: type a city, rider, customer, order ID or topic and everything about it appears on the homepage.*
+
+![KPI details page](docs/03-kpi-details.jpg)
+*Click any KPI card and it opens its own details page.*
+
+![City performance](docs/04-city-map.jpg)
+*City performance: Bangladesh map, click a city to drill down.*
+
+![Delivery men](docs/05-delivery-men.jpg)
+*Delivery men: leaderboard and watch-list.*
+
+![Monthly trends](docs/06-monthly-trends.jpg)
+*Monthly trends: month-over-month change and a city-by-month heatmap.*
+
+![Order lookup](docs/07-order-lookup.jpg)
+*Order lookup: route, time against the SLA, hold and the full log timeline of one order.*
+
+<img src="docs/08-mobile.jpg" alt="Dashboard on a phone" width="260">
+
+*The same dashboard on a phone.*
 
 ## Pages
 
@@ -94,15 +124,18 @@ group of orders.
 ## Run it locally
 
 ```bash
+git clone https://github.com/BaborAli0/lastmile-insights.git
+cd lastmile-insights
 pip install -r requirements.txt
 streamlit run app.py
 ```
 
-The app opens at http://localhost:8501.
+The app opens at http://localhost:8501 and loads the synthetic sample in `demo_data/` automatically.
 
 ## Data
 
-The dashboard reads four Excel files from the `data/` folder:
+The dashboard reads four Excel files from the `data/` folder. When there is no `data/` folder, which is the case after a
+fresh clone, it uses the synthetic sample files in `demo_data/` instead:
 
 | File | Columns used |
 |---|---|
@@ -112,14 +145,14 @@ The dashboard reads four Excel files from the `data/` folder:
 | `customers.xlsx` | id, name, address |
 
 To use your own data, either upload the four files on the **Data & settings** page (kept for your browser session only), or
-replace the files in `data/` (keep the column names) and restart the app.
+put your files in a `data/` folder next to `app.py` (keep the column names) and restart the app.
 The date range, tenure and all charts adapt to whatever the data contains.
 
 ## SQL analysis (optional)
 
-`load_to_sqlite.py` loads the Excel files into a local SQLite database and `run_queries.py` runs the queries in
-`sql/` and saves each result to `results/`. The dashboard does not need the database; the two are independent and
-reach the same numbers by different routes, which makes a useful cross-check.
+`load_to_sqlite.py` loads the Excel files into a local SQLite database and `run_queries.py` runs the `.sql` files in a
+`sql/` folder and saves each result to `results/`. The queries and results are not part of this repository, so create
+`sql/` yourself if you want to use these two scripts. The dashboard does not need the database.
 
 ```bash
 python load_to_sqlite.py
@@ -136,8 +169,9 @@ kpi_detail.py     the clickable KPI card widget and the details for KPIs made fr
 kpi_views.py      the content of the KPI details page for the city, delivery man, customer and hold cards
 bd_outline.py     simplified outline of Bangladesh for the map
 views/            one file per page (8 pages, plus the hidden KPI details page)
-data/             input Excel files
-sql/              SQL queries
+data/             your own input Excel files (not in the repository, see Data)
+demo_data/        synthetic sample data so the app runs out of the box
+docs/             screenshots used in this README
 .streamlit/       dark theme
 ```
 

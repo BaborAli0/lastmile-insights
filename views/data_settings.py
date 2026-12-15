@@ -1,7 +1,7 @@
 import pandas as pd
 import streamlit as st
 
-from core import (APP_NAME, REQUIRED_COLUMNS, SETTING_DEFAULTS, _init, _persist, card_title, classify_upload, clear_uploaded,
+from core import (APP_NAME, DATA_DIR, REQUIRED_COLUMNS, SETTING_DEFAULTS, _init, _persist, card_title, classify_upload, clear_uploaded,
                   kpi_card, kpi_grid, load_data, page_header, read_upload, reset_settings, set_uploaded, validate_tables)
 
 page_header(
@@ -36,8 +36,8 @@ with st.container(border=True):
 uploaded = st.session_state.get("_upload") is not None
 o = load_data()["orders"]
 kpi_grid([
-    kpi_card("Data source", "Your upload" if uploaded else "Built-in files",
-             "Kept for this browser session only" if uploaded else "The files in the data/ folder"),
+    kpi_card("Data source", "Your upload" if uploaded else ("Built-in files" if DATA_DIR.name == "data" else "Sample data"),
+             "Kept for this browser session only" if uploaded else f"The files in the {DATA_DIR.name}/ folder"),
     kpi_card("Orders", f"{len(o):,}", f"{o['delivery_city'].nunique()} delivery cities"),
     kpi_card("Closure dates", f"{o['closure_day'].min():%d %b %Y}", f"to {o['closure_day'].max():%d %b %Y}"),
 ])

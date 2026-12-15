@@ -11,7 +11,12 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-DATA_DIR = Path(__file__).resolve().parent / "data"
+_BASE = Path(__file__).resolve().parent
+DATA_DIR = _BASE / "data"
+# A fresh clone from GitHub has no data/ folder (private data is never published),
+# so the app falls back to the synthetic sample files in demo_data/.
+if not all((DATA_DIR / f"{n}.xlsx").exists() for n in ("orders", "order_logs", "delivery_men", "customers")):
+    DATA_DIR = _BASE / "demo_data"
 
 # One place for the product name: change it here and every page picks it up.
 APP_NAME = "LastMile Insights"
