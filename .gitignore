@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Secrets
+.env
+.streamlit/secrets.toml
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Database, results, presentation files
+*.db
+*.sqlite
+results/
+*.pptx
+*.pdf
+
+# Real / assessment data - never upload
+data/
+real_data/
+sql/
