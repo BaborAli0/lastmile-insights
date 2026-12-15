@@ -8,6 +8,24 @@ Which riders and cities need attention?*
 > This repository contains **no real data**. A small **synthetic sample** is included in `demo_data/` so the dashboard
 > runs out of the box, and every screenshot below uses it.
 
+## Highlights
+
+What sets this dashboard apart from a basic report:
+
+| | Feature | What it does |
+|---|---|---|
+| 🔎 | **Smart search** | One search box on the homepage. Type a city, a delivery man, a customer, an order ID or a topic such as *SLA breaches* and everything about it appears right there, with buttons that jump to the detailed pages. |
+| 🧩 | **Every KPI card is a button** | 33 cards across 6 pages. Click one and it opens its own **KPI details page**: related numbers, a trend, a ranking by city, the delivery men and the orders behind the number. **← Back** returns to the same page with your month or city still selected. |
+| 🗺️ | **Interactive Bangladesh map** | Click a city to drill down into its delivery men, orders and routes. The map outline is bundled with the app, so no map service is needed. |
+| 🚨 | **Alert banner and Key insights** | A red banner appears when the SLA breach rate goes above a level you choose and names the worst city. Short insights are written automatically from whatever filters are active. |
+| ⏪ | **Compare with the previous period** | One switch shows how every KPI changed against an equally long period right before the selected dates, green for better and red for worse. |
+| 👀 | **Rider watch-list** | Flags delivery men with a high return ratio after a minimum tenure and shows the reason for each. |
+| ⚙️ | **Business rules you can change** | SLA hours, the watch-list rule and the alert level are settings. Every chart and number follows your choice. |
+| 📤 | **Bring your own data** | Upload your own four files (Excel or CSV). They are checked first, and the app explains exactly what is wrong before loading anything. |
+| 🔗 | **Drill down to a single order** | From a city, a customer or a search result, tick an order and open its full route and log timeline in Order lookup. |
+| 📱 | **Works on a phone** | The layout adapts to small screens (see the last screenshot). |
+| 🎨 | **Polished interface** | Colour-blind-checked chart palette, cards and charts that animate in, tooltips that explain how each KPI is calculated, CSV download for tables, and animations that switch off for people who prefer reduced motion. |
+
 ## Screenshots
 
 *All screenshots use synthetic sample data.*
